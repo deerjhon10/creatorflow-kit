@@ -1,0 +1,185 @@
+{
+  "name": "01 - YouTube Transcript to 4 Social Assets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### CreatorFlow Kit — Starter Workflow #1\n**What it does:** Turns any YouTube video URL posted to a webhook into a LinkedIn post, X thread, Newsletter summary, and Short Video script.\n\n**Setup (2 mins):**\n1. Add your **OpenAI API** credential to the `Generate 4 Social Assets` node.\n2. Copy the Production Webhook URL and POST `{ \"videoUrl\": \"https://youtube.com/watch?v=...\", \"transcript\": \"...\" }`.\n3. Upgrade to **CreatorFlow Pro Vault** for auto-publishing to LinkedIn, X & Notion.",
+        "height": 260,
+        "width": 380,
+        "color": 4
+      },
+      "id": "sticky-setup-01",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 120]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creatorflow-youtube-repurpose",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-yt-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 420],
+      "webhookId": "creatorflow-youtube-repurpose"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-transcript-present",
+              "leftValue": "={{ $('Webhook Trigger').item.json.body.transcript }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-input",
+      "name": "Validate Transcript Input",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [460, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.7,\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Repurpose this YouTube transcript into JSON with keys: linkedinPost, xThread (array of tweets <=280 chars), newsletterDigest, shortVideoScript.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify($('Webhook Trigger').item.json.body.transcript) }}\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "http-openai-repurpose",
+      "name": "Generate 4 Social Assets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 340],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"ok\", \"videoUrl\": $('Webhook Trigger').item.json.body.videoUrl || null, \"assets\": JSON.parse($('Generate 4 Social Assets').item.json.choices[0].message.content) } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-success-01",
+      "name": "Respond Success 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 280]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": \"validation_error\", \"message\": \"Missing required 'transcript' string in request body.\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "respond-400-01",
+      "name": "Respond Validation 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 560]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": \"upstream_error\", \"message\": \"AI provider failed to generate assets. Check your OpenAI credential.\" } }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "respond-502-01",
+      "name": "Respond Upstream Error 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 460]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Transcript Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Transcript Input": {
+      "main": [
+        [
+          {
+            "node": "Generate 4 Social Assets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Validation 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 4 Social Assets": {
+      "main": [
+        [
+          {
+            "node": "Respond Success 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Upstream Error 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "creatorflow"
+    },
+    {
+      "name": "starter"
+    }
+  ]
+}

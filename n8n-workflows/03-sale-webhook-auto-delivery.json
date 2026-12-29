@@ -1,0 +1,182 @@
+{
+  "name": "03 - Gumroad & Lemon Squeezy Sale Auto-Delivery",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### CreatorFlow Kit — Starter Workflow #3\n**What it does:** Listens for a Gumroad or Lemon Squeezy order webhook, validates the buyer email, emails the Pro Vault download link, and responds 200 OK.\n\n**Setup (2 mins):**\n1. Paste this Webhook URL into Gumroad Ping or Lemon Squeezy Webhooks (`order_created`).\n2. Attach your **SMTP / Gmail** credential to `Email Pro Vault Link`.\n3. Replace `YOUR_PRO_VAULT_URL` with your private Notion/Drive/R2 bundle link.",
+        "height": 250,
+        "width": 400,
+        "color": 6
+      },
+      "id": "sticky-setup-03",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 120]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creatorflow-sale-delivery",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-sale-03",
+      "name": "Order Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 440],
+      "webhookId": "creatorflow-sale-delivery"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-email-exists",
+              "leftValue": "={{ $('Order Webhook Trigger').item.json.body.email || $('Order Webhook Trigger').item.json.body.data?.attributes?.user_email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-buyer-email-03",
+      "name": "Verify Buyer Email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [440, 440]
+    },
+    {
+      "parameters": {
+        "fromEmail": "support@creatorflowkit.dev",
+        "toEmail": "={{ $('Order Webhook Trigger').item.json.body.email || $('Order Webhook Trigger').item.json.body.data?.attributes?.user_email }}",
+        "subject": "Your CreatorFlow Pro Vault Access is Ready",
+        "emailFormat": "text",
+        "text": "={{ 'Thanks for picking up CreatorFlow Pro Vault!\\n\\nDownload your 15+ n8n AI workflows & Agency Setup Guide here:\\nhttps://YOUR_PRO_VAULT_URL\\n\\nNeed help? Reply directly to this email.' }}"
+      },
+      "id": "email-delivery-03",
+      "name": "Email Pro Vault Link",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [700, 360],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"delivered\", \"recipient\": $('Order Webhook Trigger').item.json.body.email || $('Order Webhook Trigger').item.json.body.data?.attributes?.user_email } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-200-03",
+      "name": "Respond Delivered 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": \"validation_error\", \"message\": \"No buyer email found in webhook payload.\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "respond-400-03",
+      "name": "Respond Bad Payload 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [700, 580]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": \"delivery_failed\", \"message\": \"Failed to send delivery email. Check SMTP credential.\" } }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "respond-502-03",
+      "name": "Respond Email Error 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 480]
+    }
+  ],
+  "connections": {
+    "Order Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Verify Buyer Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Buyer Email": {
+      "main": [
+        [
+          {
+            "node": "Email Pro Vault Link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Bad Payload 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Pro Vault Link": {
+      "main": [
+        [
+          {
+            "node": "Respond Delivered 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Email Error 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "creatorflow"
+    },
+    {
+      "name": "ecommerce"
+    }
+  ]
+}

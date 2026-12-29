@@ -1,0 +1,154 @@
+{
+  "name": "02 - Blog RSS to Newsletter Draft",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### CreatorFlow Kit — Starter Workflow #2\n**What it does:** Checks your blog RSS feed every morning, summarizes the latest article into a crisp newsletter digest, and sends a ready-to-paste draft to your inbox.\n\n**Setup (2 mins):**\n1. Update the RSS URL in `Read Blog RSS Feed`.\n2. Attach your **OpenAI API** credential to `Draft Newsletter Digest`.\n3. Attach your **SMTP / Gmail** credential to `Send Draft Email`.",
+        "height": 240,
+        "width": 380,
+        "color": 5
+      },
+      "id": "sticky-setup-02",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 120]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "schedule-daily-02",
+      "name": "Daily 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 420]
+    },
+    {
+      "parameters": {
+        "url": "https://example.com/feed.xml",
+        "options": {}
+      },
+      "id": "rss-read-02",
+      "name": "Read Blog RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [440, 420],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "maxItems": 1
+      },
+      "id": "limit-latest-02",
+      "name": "Keep Latest Post",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [660, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.6,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Turn this blog post into a high-converting newsletter draft with: 1) Subject Line, 2) 2-sentence summary, 3) 3 key bullet takeaways, 4) CTA linking to the article.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify(($('Keep Latest Post').item.json.title || '') + '\\n\\n' + ($('Keep Latest Post').item.json.contentSnippet || $('Keep Latest Post').item.json.content || '') + '\\n\\nURL: ' + ($('Keep Latest Post').item.json.link || '')) }}\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "http-openai-newsletter",
+      "name": "Draft Newsletter Digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 420],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fromEmail": "digest@yourdomain.com",
+        "toEmail": "you@yourdomain.com",
+        "subject": "={{ 'Newsletter Draft Ready: ' + $('Keep Latest Post').item.json.title }}",
+        "emailFormat": "text",
+        "text": "={{ $('Draft Newsletter Digest').item.json.choices[0].message.content }}"
+      },
+      "id": "send-email-02",
+      "name": "Send Draft Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1140, 420],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Daily 8AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Blog RSS Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Blog RSS Feed": {
+      "main": [
+        [
+          {
+            "node": "Keep Latest Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Latest Post": {
+      "main": [
+        [
+          {
+            "node": "Draft Newsletter Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Newsletter Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Draft Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "creatorflow"
+    },
+    {
+      "name": "newsletter"
+    }
+  ]
+}
