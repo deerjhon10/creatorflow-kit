@@ -60,6 +60,15 @@ type PlanId = 'personal' | 'agency';
 
         <div class="p-6 space-y-8 max-h-[75vh] overflow-y-auto">
           @if (!showOrderForm()) {
+            <!-- Cover Preview Banner -->
+            <div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
+              <img
+                src="creatorflow-cover.jpg"
+                alt="CreatorFlow Pro Vault Preview"
+                class="w-full h-44 sm:h-52 object-cover"
+              />
+            </div>
+
             <!-- Pricing Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Personal Tier -->

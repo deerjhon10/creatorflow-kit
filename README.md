@@ -1,5 +1,7 @@
 # CreatorFlow Kit
 
+![CreatorFlow Kit Cover](public/creatorflow-cover.jpg)
+
 > **Turn 1 piece of content into 4 publish-ready assets in 10 seconds — no recurring SaaS fees required.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-creatorflow--kit.pages.dev-6366f1?style=flat-square)](https://creatorflow-kit.pages.dev)
