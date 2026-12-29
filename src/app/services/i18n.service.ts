@@ -118,6 +118,30 @@ export interface UiDictionary {
     workflowsTitle: string;
     lockedBadge: string;
     close: string;
+    orderForm: {
+      title: string;
+      subtitle: string;
+      fullNameLabel: string;
+      fullNamePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      planLabel: string;
+      planPersonal: string;
+      planAgency: string;
+      noteLabel: string;
+      notePlaceholder: string;
+      submitBtn: string;
+      submittingBtn: string;
+      backBtn: string;
+      requiredError: string;
+      invalidEmailError: string;
+      successTitle: string;
+      successBody: string;
+      fallbackHint: string;
+      mailtoBtn: string;
+      copyEmailBtn: string;
+      emailCopied: string;
+    };
   };
 }
 
@@ -237,7 +261,31 @@ const DICTIONARIES: Record<AppLanguage, UiDictionary> = {
       proCol: 'Pro Vault ($29)',
       workflowsTitle: 'Included in the Pro Vault (Locked Preview)',
       lockedBadge: 'Pro Workflow',
-      close: 'Back to Studio'
+      close: 'Back to Studio',
+      orderForm: {
+        title: 'Request Pro Vault Access',
+        subtitle: 'Instant manual delivery & early-access invoice sent straight to your inbox.',
+        fullNameLabel: 'Full Name *',
+        fullNamePlaceholder: 'Alex Rivera',
+        emailLabel: 'Email Address *',
+        emailPlaceholder: 'you@company.com',
+        planLabel: 'Selected Plan',
+        planPersonal: 'Personal — $29 (one-time)',
+        planAgency: 'Agency White-Label — $79 (one-time)',
+        noteLabel: 'Optional Note / Company',
+        notePlaceholder: 'e.g. Need custom n8n setup or client workspace...',
+        submitBtn: 'Send Order Request',
+        submittingBtn: 'Sending Request...',
+        backBtn: 'Back to Plans',
+        requiredError: 'Please enter both your full name and email address.',
+        invalidEmailError: 'Please enter a valid email address.',
+        successTitle: 'Order Request Received!',
+        successBody: 'We received your request for',
+        fallbackHint: 'Need immediate assistance? Email us directly or use the mailto link below:',
+        mailtoBtn: 'Open Email App',
+        copyEmailBtn: 'Copy Email',
+        emailCopied: 'Copied!'
+      }
     }
   },
   fr: {
@@ -355,7 +403,31 @@ const DICTIONARIES: Record<AppLanguage, UiDictionary> = {
       proCol: 'Coffre Pro (29 $)',
       workflowsTitle: 'Inclus dans le Coffre Pro (Aperçu Verrouillé)',
       lockedBadge: 'Workflow Pro',
-      close: 'Retour au Studio'
+      close: 'Retour au Studio',
+      orderForm: {
+        title: 'Demander l’Accès au Coffre Pro',
+        subtitle: 'Livraison manuelle rapide et facture envoyées directement dans votre boîte mail.',
+        fullNameLabel: 'Nom Complet *',
+        fullNamePlaceholder: 'Camille Laurent',
+        emailLabel: 'Adresse Email *',
+        emailPlaceholder: 'vous@entreprise.com',
+        planLabel: 'Offre Sélectionnée',
+        planPersonal: 'Personnel — 29 $ (paiement unique)',
+        planAgency: 'Licence Agence White-Label — 79 $ (paiement unique)',
+        noteLabel: 'Note / Entreprise (Optionnel)',
+        notePlaceholder: 'Ex : Besoin d’une config n8n sur mesure...',
+        submitBtn: 'Envoyer la Demande',
+        submittingBtn: 'Envoi en cours...',
+        backBtn: 'Retour aux Offres',
+        requiredError: 'Veuillez saisir votre nom complet et votre adresse email.',
+        invalidEmailError: 'Veuillez saisir une adresse email valide.',
+        successTitle: 'Demande Envoyée !',
+        successBody: 'Nous avons bien reçu votre demande pour',
+        fallbackHint: 'Besoin d’une réponse immédiate ? Écrivez-nous directement :',
+        mailtoBtn: 'Ouvrir l’Email',
+        copyEmailBtn: 'Copier l’Email',
+        emailCopied: 'Copié !'
+      }
     }
   },
   ar: {
@@ -473,7 +545,31 @@ const DICTIONARIES: Record<AppLanguage, UiDictionary> = {
       proCol: 'الاحترافية ($29)',
       workflowsTitle: 'مشمولة في الخزنة الاحترافية (معاينة)',
       lockedBadge: 'مسار Pro',
-      close: 'العودة للاستوديو'
+      close: 'العودة للاستوديو',
+      orderForm: {
+        title: 'طلب الوصول إلى الخزنة الاحترافية',
+        subtitle: 'تسليم فوري ورابط دفع يُرسل مباشرة إلى بريدك الإلكتروني.',
+        fullNameLabel: 'الاسم الكامل *',
+        fullNamePlaceholder: 'أحمد منصور',
+        emailLabel: 'البريد الإلكتروني *',
+        emailPlaceholder: 'you@company.com',
+        planLabel: 'الباقة المختارة',
+        planPersonal: 'شخصي — $29 (دفعة واحدة)',
+        planAgency: 'رخصة الوكالات White-Label — $79 (دفعة واحدة)',
+        noteLabel: 'ملاحظة أو اسم الشركة (اختياري)',
+        notePlaceholder: 'مثال: أحتاج إعداد n8n مخصص...',
+        submitBtn: 'إرسال طلب الشراء',
+        submittingBtn: 'جارٍ الإرسال...',
+        backBtn: 'العودة للباقات',
+        requiredError: 'يرجى إدخال الاسم الكامل والبريد الإلكتروني.',
+        invalidEmailError: 'يرجى إدخال بريد إلكتروني صحيح.',
+        successTitle: 'تم استلام طلبك بنجاح!',
+        successBody: 'لقد استلمنا طلبك لباقة',
+        fallbackHint: 'هل تحتاج مساعدة فورية؟ راسلنا مباشرة عبر البريد الإلكتروني:',
+        mailtoBtn: 'فتح تطبيق البريد',
+        copyEmailBtn: 'نسخ البريد',
+        emailCopied: 'تم النسخ!'
+      }
     }
   }
 };

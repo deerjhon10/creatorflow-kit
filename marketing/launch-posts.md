@@ -12,12 +12,14 @@ Hey everyone,
 Every week I was spending 3–4 hours turning one YouTube video or blog post into a LinkedIn post, an X thread, a newsletter blurb, and a short-form video script. The "AI content SaaS" tools all wanted $49–$99/mo and locked my prompts behind their servers.
 
 So I built **CreatorFlow Kit** and open-sourced the core starter:
+- **Live Demo (no sign-up):** https://creatorflow-kit.pages.dev
+- **GitHub Starter Repo:** https://github.com/deerjhon10/creatorflow-kit
 - **100% Client-Side Web App (Angular + Tailwind):** Runs for $0 on Cloudflare Pages.
 - **Demo Mode + BYOK:** Test it instantly with zero API key, or plug in your own OpenAI / Gemini / OpenRouter key (stored only in `localStorage`).
 - **EN / FR / AR (Auto-RTL):** Switches layout direction automatically for Arabic.
 - **3 Free n8n Starter Workflows included:** YouTube Transcript -> 4 Social Assets, Blog RSS -> Newsletter Draft, and Gumroad/Lemon Squeezy Sale Auto-Delivery.
 
-I also put together a **Pro Vault ($29 one-time)** with 15+ advanced n8n auto-posting workflows (LinkedIn, X, Notion) if anyone wants the full automation pack.
+I also put together a **Pro Vault ($29 Personal / $79 Agency White-Label one-time)** with 15+ advanced n8n auto-posting workflows (LinkedIn, X, Notion, Whisper, LLM failover) if anyone wants the full automation pack. Questions? Reach me at deerjhon10@gmail.com.
 
 Would love feedback on the UX and the n8n templates!
 
@@ -42,7 +44,8 @@ Time to ship 4 native assets: ~10 seconds.
 
 I open-sourced the starter app + 3 n8n workflows on GitHub so any founder or solo creator can deploy their own in 3 minutes.
 
-Link in the comments if you want to try the live Demo Mode (no sign-up required).
+Live Demo: https://creatorflow-kit.pages.dev
+GitHub Repo: https://github.com/deerjhon10/creatorflow-kit
 
 ---
 
@@ -58,4 +61,5 @@ So I built CreatorFlow Kit:
 - Hosts for $0 on Cloudflare Pages
 - Includes 3 free n8n workflows
 
-Open-source starter on GitHub 👇
+Try the live demo: https://creatorflow-kit.pages.dev
+Open-source starter: https://github.com/deerjhon10/creatorflow-kit

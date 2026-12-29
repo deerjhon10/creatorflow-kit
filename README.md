@@ -2,11 +2,16 @@
 
 > **Turn 1 piece of content into 4 publish-ready assets in 10 seconds — no recurring SaaS fees required.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-creatorflow--kit.pages.dev-6366f1?style=flat-square)](https://creatorflow-kit.pages.dev)
 [![Angular](https://img.shields.io/badge/Angular-21-dd0031?style=flat-square&logo=angular)](https://angular.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-$0%2Fmo-f38020?style=flat-square&logo=cloudflare)](https://pages.cloudflare.com)
 [![n8n](https://img.shields.io/badge/n8n-Workflows%20Included-ea4b71?style=flat-square&logo=n8n)](https://n8n.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+**Live Demo:** https://creatorflow-kit.pages.dev  
+**GitHub Starter Repo:** https://github.com/deerjhon10/creatorflow-kit  
+**Sales & Support:** deerjhon10@gmail.com
 
 CreatorFlow Kit is a commercial-grade **Content Repurposing Mini Web App + n8n AI Workflow Bundle** engineered for zero-cost hosting on Cloudflare Pages.
 
@@ -32,7 +37,7 @@ CreatorFlow Kit is a commercial-grade **Content Repurposing Mini Web App + n8n A
    ```bash
    npm install
    ```
-   Update `src/environments/environment.ts` with your `proCheckoutUrl`, `agencyCheckoutUrl`, `githubRepoUrl`, and `supportEmail`.
+   Update `src/environments/environment.ts` with your `proCheckoutUrl`, `githubRepoUrl`, `salesEmail`, and `supportEmail`.
 
 2. **Build Static Production Bundle**
    ```bash
@@ -63,5 +68,5 @@ Inside `/n8n-workflows/` you will find 3 ready-to-import JSON files, each with a
 
 Ready to automate LinkedIn carousels, X thread scheduling, Notion Content OS sync, and multi-client agency workflows?
 
-- **[Get CreatorFlow Pro Vault ($29 one-time)](https://yourstore.lemonsqueezy.com/checkout/buy/creatorflow-pro-vault)**
-- **[Get Agency White-Label License ($79 one-time)](https://yourstore.lemonsqueezy.com/checkout/buy/creatorflow-agency-license)**
+- **Personal Pro Vault ($29 one-time)** or **Agency White-Label ($79 one-time)**
+- Try the live studio & request access at **https://creatorflow-kit.pages.dev** or email **deerjhon10@gmail.com**
