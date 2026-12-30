@@ -158,6 +158,21 @@ type PlanId = 'personal' | 'agency';
               </div>
             </div>
 
+            <!-- Custom Setup / Support Fallback -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-950/50 px-4 py-3 text-xs text-zinc-600 dark:text-zinc-400">
+              <span>
+                Need custom n8n setup, invoice, or direct support?
+                <a [href]="'mailto:' + env.salesEmail" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline ms-1">{{ env.salesEmail }}</a>
+              </span>
+              <button
+                type="button"
+                (click)="openOrderForm('agency')"
+                class="font-semibold text-zinc-800 dark:text-zinc-200 hover:text-indigo-500 underline"
+              >
+                {{ t().pro.orderForm.title }}
+              </button>
+            </div>
+
             <!-- Comparison Table -->
             <div>
               <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">

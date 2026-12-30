@@ -71,4 +71,5 @@ Inside `/n8n-workflows/` you will find 3 ready-to-import JSON files, each with a
 Ready to automate LinkedIn carousels, X thread scheduling, Notion Content OS sync, and multi-client agency workflows?
 
 - **Personal Pro Vault ($29 one-time)** or **Agency White-Label ($79 one-time)**
-- Try the live studio & request access at **https://creatorflow-kit.pages.dev** or email **deerjhon10@gmail.com**
+- Get Pro Vault on Gumroad: **https://deerjhon.gumroad.com/l/yfqatl**
+- Try the live studio at **https://creatorflow-kit.pages.dev** or email **deerjhon10@gmail.com**

@@ -19,7 +19,7 @@ So I built **CreatorFlow Kit** and open-sourced the core starter:
 - **EN / FR / AR (Auto-RTL):** Switches layout direction automatically for Arabic.
 - **3 Free n8n Starter Workflows included:** YouTube Transcript -> 4 Social Assets, Blog RSS -> Newsletter Draft, and Gumroad/Lemon Squeezy Sale Auto-Delivery.
 
-I also put together a **Pro Vault ($29 Personal / $79 Agency White-Label one-time)** with 15+ advanced n8n auto-posting workflows (LinkedIn, X, Notion, Whisper, LLM failover) if anyone wants the full automation pack. Questions? Reach me at deerjhon10@gmail.com.
+I also put together a **Pro Vault ($29 Personal / $79 Agency White-Label one-time)** with 15+ advanced n8n auto-posting workflows (LinkedIn, X, Notion, Whisper, LLM failover): https://deerjhon.gumroad.com/l/yfqatl — Questions? Reach me at deerjhon10@gmail.com.
 
 Would love feedback on the UX and the n8n templates!
 
